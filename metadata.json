@@ -1,0 +1,6 @@
+{
+  "name": "BeaconOps",
+  "description": "SOC 2 onboarding and document verification workspace with real-time validation, SHA-256 artifact checks, and usability telemetry.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

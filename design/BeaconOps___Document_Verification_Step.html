@@ -1,0 +1,652 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BeaconOps — Document Verification Step</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8f1b131acf1a8b14===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#C2410C',
+        'accent-container': '#FFEDD5',
+        'on-accent-container': '#7C2D12',
+        'success': '#15803D',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'light-primary': '#00236F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E3A8A',
+        'light-on-primary-container': '#90A8FF',
+        'light-secondary': '#555D7E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D0D8FF',
+        'light-on-secondary-container': '#555E7F',
+        'light-tertiary': '#4B1C00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#6E2C00',
+        'light-on-tertiary-container': '#F39461',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#1A1B21',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#DAD9E1',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F3FA',
+        'light-surface-container': '#EEEDF4',
+        'light-surface-container-high': '#E9E7EF',
+        'light-surface-container-highest': '#E3E1E9',
+        'light-on-surface': '#1A1B21',
+        'light-surface-variant': '#E1E1EF',
+        'light-on-surface-variant': '#444651',
+        'light-outline': '#757682',
+        'light-outline-variant': '#C5C5D3',
+        'light-inverse-surface': '#2F3036',
+        'light-inverse-on-surface': '#F1F0F7',
+        'light-inverse-primary': '#B6C4FF',
+        'dark-primary': '#B6C4FF',
+        'dark-on-primary': '#05297A',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#90A8FF',
+        'dark-secondary': '#BDC5EB',
+        'dark-on-secondary': '#262F4D',
+        'dark-secondary-container': '#3D4565',
+        'dark-on-secondary-container': '#ABB4D9',
+        'dark-tertiary': '#FFB691',
+        'dark-on-tertiary': '#552000',
+        'dark-tertiary-container': '#6E2C00',
+        'dark-on-tertiary-container': '#F39461',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121318',
+        'dark-on-background': '#E3E1E9',
+        'dark-surface': '#121318',
+        'dark-surface-dim': '#121318',
+        'dark-surface-bright': '#38393F',
+        'dark-surface-container-lowest': '#0D0E13',
+        'dark-surface-container-low': '#1A1B21',
+        'dark-surface-container': '#1E1F25',
+        'dark-surface-container-high': '#292A2F',
+        'dark-surface-container-highest': '#34343A',
+        'dark-on-surface': '#E3E1E9',
+        'dark-surface-variant': '#444651',
+        'dark-on-surface-variant': '#C5C5D3',
+        'dark-outline': '#8F909D',
+        'dark-outline-variant': '#444651',
+        'dark-inverse-surface': '#E3E1E9',
+        'dark-inverse-on-surface': '#2F3036',
+        'dark-inverse-primary': '#4059AA',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Proza Libre"', 'sans-serif'],
+        'body': ['"Proza Libre"', 'sans-serif'],
+        'label': ['"Proza Libre"', 'sans-serif'],
+        'mono': ['"DM Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Fraunces:opsz,wght@9..144,600&amp;family=Proza+Libre:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <a href="#main-stage" class="sr-only focus:not-sr-only focus:fixed focus:top-gutter-sm focus:left-gutter-sm focus:z-50 focus:px-gutter-md focus:py-gutter-sm focus:rounded-DEFAULT focus:bg-light-primary focus:text-light-on-primary font-label text-label-md">
+    Skip to document verification
+  </a>
+
+  <div class="min-h-screen flex flex-col lg:grid lg:grid-cols-[268px_minmax(0,1fr)_340px]">
+    <!-- LEFT VERTICAL STEP RAIL -->
+    <aside class="bg-light-surface-container-low border-b-[1.5px] lg:border-b-0 lg:border-r-[1.5px] border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded-DEFAULT bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shield_lock</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface leading-tight">BeaconOps</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">SOC 2 Onboarding</span>
+            </div>
+          </div>
+          <button type="button" id="toggle-inspector-mobile" class="lg:hidden inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-DEFAULT bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant font-label text-label-md text-light-on-surface" aria-expanded="true" aria-controls="telemetry-drawer">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">monitoring</span>
+            <span>Telemetry</span>
+          </button>
+        </div>
+
+        <nav aria-label="Onboarding steps" class="flex flex-col gap-gutter-xs">
+          <div class="w-full text-left flex items-start gap-gutter-sm p-gutter-sm rounded-DEFAULT border-[1.5px] border-transparent">
+            <span class="w-6 h-6 rounded-full bg-success-container text-on-success-container flex items-center justify-center shrink-0 mt-0.5 material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+            <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Organization Profile</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Complete</span>
+            </div>
+          </div>
+
+          <div class="w-full text-left flex items-start gap-gutter-sm p-gutter-sm rounded-DEFAULT border-[1.5px] border-transparent">
+            <span class="w-6 h-6 rounded-full bg-success-container text-on-success-container flex items-center justify-center shrink-0 mt-0.5 material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+            <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Data Residency</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Complete</span>
+            </div>
+          </div>
+
+          <div aria-current="step" class="w-full text-left flex items-start gap-gutter-sm p-gutter-sm rounded-DEFAULT border-[1.5px] border-light-primary bg-light-surface-container-lowest">
+            <span class="w-6 h-6 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0 mt-0.5 material-symbols-outlined text-[16px]" aria-hidden="true">description</span>
+            <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Document Verification</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">In progress</span>
+            </div>
+          </div>
+
+          <div class="w-full text-left flex items-start gap-gutter-sm p-gutter-sm rounded-DEFAULT border-[1.5px] border-transparent">
+            <span class="w-6 h-6 rounded-full bg-light-surface-container-highest text-light-on-surface-variant flex items-center justify-center shrink-0 mt-0.5 material-symbols-outlined text-[16px]" aria-hidden="true">webhook</span>
+            <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">SSO &amp; Webhooks</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Pending</span>
+            </div>
+          </div>
+
+          <div class="w-full text-left flex items-start gap-gutter-sm p-gutter-sm rounded-DEFAULT border-[1.5px] border-transparent">
+            <span class="w-6 h-6 rounded-full bg-light-surface-container-highest text-light-on-surface-variant flex items-center justify-center shrink-0 mt-0.5 material-symbols-outlined text-[16px]" aria-hidden="true">verified_user</span>
+            <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Review &amp; Provision</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Pending</span>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Autosave Footer -->
+      <div class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span id="autosave-badge" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" aria-live="polite" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container border border-success/30">
+            <span id="autosave-icon" class="material-symbols-outlined text-[14px]" aria-hidden="true">cloud_done</span>
+            <span id="autosave-label" data-design-text-token="label-md" class="font-label text-label-md">Autosaved</span>
+          </span>
+          <span id="autosave-time" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">--:--:--</span>
+        </div>
+
+        <p class="font-body text-body-sm text-light-on-surface-variant text-balance">
+          Accepted formats: PDF, PNG, or JPG up to 10 MB per artifact.
+        </p>
+      </div>
+    </aside>
+
+    <!-- CENTER FOCUSED DOCUMENT VERIFICATION STAGE -->
+    <main id="main-stage" class="p-gutter-lg lg:p-gutter-xl flex flex-col items-center">
+      <div class="w-full max-w-[720px] flex flex-col gap-gutter-lg">
+        <!-- Stakeholder State-Inspection Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md border-b border-light-outline-variant">
+          <div class="flex items-center gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Inspector Mode:</span>
+            <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Simulate document verification states">
+              <button type="button" data-sim-state="live" class="sim-state-btn px-gutter-sm py-gutter-xs rounded-DEFAULT border-[1.5px] border-light-primary bg-light-primary text-light-on-primary font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">Live Flow</button>
+              <button type="button" data-sim-state="empty" class="sim-state-btn px-gutter-sm py-gutter-xs rounded-DEFAULT border-[1.5px] border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">Empty</button>
+              <button type="button" data-sim-state="uploading" class="sim-state-btn px-gutter-sm py-gutter-xs rounded-DEFAULT border-[1.5px] border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">Scanning</button>
+              <button type="button" data-sim-state="error" class="sim-state-btn px-gutter-sm py-gutter-xs rounded-DEFAULT border-[1.5px] border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">Error</button>
+              <button type="button" data-sim-state="verified" class="sim-state-btn px-gutter-sm py-gutter-xs rounded-DEFAULT border-[1.5px] border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">Verified</button>
+            </div>
+          </div>
+
+          <button type="button" id="toggle-inspector-desktop" class="hidden lg:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-DEFAULT border-[1.5px] border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary" aria-expanded="true" aria-controls="telemetry-drawer">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">monitoring</span>
+            <span id="toggle-inspector-label">Hide Telemetry</span>
+          </button>
+        </div>
+
+        <!-- Global Validation Error Summary -->
+        <div id="error-summary-banner" hidden tabindex="-1" role="alert" data-component-id="alert-error" data-component-type="alert" data-component-variant="error" class="flex items-start gap-gutter-sm p-gutter-md rounded-DEFAULT bg-light-error-container text-light-on-error-container border-[1.5px] border-light-error focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-error">
+          <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+          <div class="flex-1 flex flex-col gap-gutter-xs">
+            <span id="error-summary-title" data-design-text-token="label-lg" class="font-label text-label-lg">Document verification checks need attention</span>
+            <span id="error-summary-desc" data-design-text-token="body-sm" class="font-body text-body-sm">Upload a valid Certificate of Incorporation (PDF/PNG) and confirm your authorized signatory.</span>
+          </div>
+        </div>
+
+        <!-- Header -->
+        <header class="flex flex-col gap-gutter-xs">
+          <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">Step 3 of 5</span>
+          <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">
+            Document verification
+          </h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
+            Upload corporate registration records so our compliance team can verify entity ownership before provisioning your vault.
+          </p>
+        </header>
+
+        <!-- Document 1: Certificate of Incorporation -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant rounded-DEFAULT p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-0.5">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Certificate of Incorporation *</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">State filing or Certificate of Good Standing issued within the last 12 months.</p>
+            </div>
+            <span id="doc1-status-badge" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high text-light-on-surface-variant font-label text-label-md shrink-0">
+              Required
+            </span>
+          </header>
+
+          <!-- Empty / Dropzone State -->
+          <div id="doc1-dropzone" class="p-gutter-lg rounded-DEFAULT bg-light-surface-container-low border border-dashed border-light-outline-variant flex flex-col items-center text-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[28px] text-light-on-surface-variant" aria-hidden="true">upload_file</span>
+            <div class="flex flex-col gap-gutter-xs max-w-sm">
+              <span class="font-title text-title-md text-light-on-surface">Drop your corporate filing here</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">PDF, PNG, or JPG up to 10 MB. Files are scanned and SHA-256 hashed on upload.</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-gutter-sm pt-gutter-xs">
+              <label class="cursor-pointer inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-10 rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container focus-within:ring-2 focus-within:ring-light-primary">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">attach_file</span>
+                <span>Choose File</span>
+                <input id="doc1-file-input" type="file" accept=".pdf,.png,.jpg,.jpeg" class="sr-only">
+              </label>
+              <button type="button" id="btn-attach-sample-doc1" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-10 rounded-DEFAULT bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant text-light-on-surface font-label text-label-md hover:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">description</span>
+                <span>Use Sample Filing PDF</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Scanning / Loading State -->
+          <div id="doc1-scanning" hidden class="p-gutter-md rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <div class="w-5 h-5 rounded-full border-2 border-light-outline-variant border-t-light-primary animate-spin shrink-0" aria-hidden="true"></div>
+              <div class="flex flex-col min-w-0">
+                <span id="doc1-scan-name" class="font-label text-label-md text-light-on-surface truncate">northstar_cert_good_standing.pdf</span>
+                <span class="font-mono text-mono-md text-light-on-surface-variant">Running malware scan &amp; SHA-256 verification...</span>
+              </div>
+            </div>
+            <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums shrink-0">68%</span>
+          </div>
+
+          <!-- Verified File State -->
+          <div id="doc1-verified" hidden class="p-gutter-md rounded-DEFAULT bg-success-container/45 border border-success flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-[22px] text-on-success-container shrink-0" aria-hidden="true">verified</span>
+              <div class="flex flex-col min-w-0">
+                <span id="doc1-verified-name" class="font-label text-label-lg text-on-success-container truncate">northstar_cert_good_standing.pdf</span>
+                <span id="doc1-verified-meta" class="font-mono text-mono-md text-on-success-container/80 truncate tabular-nums">1.4 MB · sha256:8f4c...91b2 · Clean</span>
+              </div>
+            </div>
+            <button type="button" id="btn-remove-doc1" aria-label="Remove Certificate of Incorporation" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:border-light-error hover:text-light-error focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary shrink-0">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+              <span>Remove</span>
+            </button>
+          </div>
+
+          <span id="err-doc1" hidden role="alert" class="font-body text-body-sm text-light-error flex items-center gap-gutter-xs"></span>
+        </article>
+
+        <!-- Document 2 + Progressive Disclosure Signatory Attestation -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant rounded-DEFAULT p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-0.5">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Authorized Signatory &amp; Policy Attestation</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Confirm the executive officer authorized to sign your SOC 2 compliance charter.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface">Authorized Signatory Name *</span>
+              <input id="field-signatory-name" type="text" placeholder="e.g., Elena Lin" aria-describedby="err-signatory-name" class="w-full px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-lowest text-light-on-surface border-[1.5px] border-light-outline-variant font-body text-body-md focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <span id="err-signatory-name" hidden role="alert" class="font-body text-body-sm text-light-error"></span>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface">Corporate Title *</span>
+              <input id="field-signatory-title" type="text" placeholder="e.g., VP of Security &amp; Compliance" aria-describedby="err-signatory-title" class="w-full px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-lowest text-light-on-surface border-[1.5px] border-light-outline-variant font-body text-body-md focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <span id="err-signatory-title" hidden role="alert" class="font-body text-body-sm text-light-error"></span>
+            </label>
+          </div>
+
+          <!-- Progressive Disclosure: Digital Attestation Alternative -->
+          <div class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-lg text-light-on-surface">Use digital attestation in place of Information Security Policy PDF</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Recommended if your InfoSec policy is still in draft review.</span>
+              </div>
+              <button type="button" id="toggle-digital-attest" role="switch" aria-checked="false" aria-controls="digital-attest-panel" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-light-surface-container-highest transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span class="sr-only">Toggle digital policy attestation</span>
+                <span id="toggle-digital-attest-knob" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-light-surface-container-lowest shadow-sm transition-transform duration-state-change translate-x-0"></span>
+              </button>
+            </div>
+
+            <div id="digital-attest-panel" hidden class="p-gutter-md rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant flex items-start gap-gutter-sm">
+              <input id="field-policy-agree" type="checkbox" class="mt-1 rounded-sm border-light-outline-variant text-light-primary focus:ring-light-primary">
+              <span class="font-body text-body-sm text-light-on-surface">
+                I attest that our organization maintains written access-control and incident-response procedures and will upload the signed policy PDF within 14 days.
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Step Actions -->
+        <div class="flex items-center justify-between gap-gutter-md">
+          <button type="button" id="btn-back" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-10 rounded-DEFAULT bg-light-surface-container-lowest text-light-on-surface border-[1.5px] border-light-outline-variant hover:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Back to Residency</span>
+          </button>
+
+          <button type="button" id="btn-continue" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-10 rounded-DEFAULT bg-light-primary text-light-on-primary border-[1.5px] border-light-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Save &amp; Continue to Webhooks</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- RIGHT COLLAPSIBLE USABILITY INSTRUMENTATION DRAWER -->
+    <aside id="telemetry-drawer" class="bg-light-surface-container-low border-t-[1.5px] lg:border-t-0 lg:border-l-[1.5px] border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">analytics</span>
+          <h2 class="font-title text-title-md text-light-on-surface">Usability Telemetry</h2>
+        </div>
+        <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[24px] px-gutter-xs py-0.5 rounded-sm bg-light-surface-container-high text-light-on-surface border border-light-outline-variant tabular-nums">
+          <span id="metric-events" data-design-text-token="mono-md" class="font-mono text-mono-md">1</span>
+        </span>
+      </div>
+
+      <div class="grid grid-cols-3 gap-gutter-xs">
+        <div class="p-gutter-sm rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant flex flex-col">
+          <span class="font-label text-label-md text-light-on-surface-variant">Docs</span>
+          <span id="metric-docs" class="font-mono text-mono-md text-light-on-surface tabular-nums">0 / 1</span>
+        </div>
+        <div class="p-gutter-sm rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant flex flex-col">
+          <span class="font-label text-label-md text-light-on-surface-variant">Errors</span>
+          <span id="metric-errors" class="font-mono text-mono-md text-light-on-surface tabular-nums">0</span>
+        </div>
+        <div class="p-gutter-sm rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant flex flex-col">
+          <span class="font-label text-label-md text-light-on-surface-variant">Saves</span>
+          <span id="metric-saves" class="font-mono text-mono-md text-light-on-surface tabular-nums">0</span>
+        </div>
+      </div>
+
+      <div class="flex-1 flex flex-col gap-gutter-xs min-h-[240px]">
+        <span class="font-label text-label-md text-light-on-surface-variant">Live Event Stream</span>
+        <ul id="telemetry-log" aria-live="polite" class="flex flex-col gap-gutter-xs max-h-[540px] overflow-y-auto pr-1"></ul>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    (function () {
+      const el = (id) => document.getElementById(id);
+      let docVerified = false;
+      let errorCount = 0;
+      let saveCount = 0;
+      const events = [];
+
+      function formatTime(d) { return d.toTimeString().slice(0, 8); }
+
+      function logEvent(name, detail, level = 'info') {
+        events.unshift({ ts: formatTime(new Date()), name, detail, level });
+        if (events.length > 30) events.pop();
+        el('metric-events').textContent = String(events.length);
+        el('metric-errors').textContent = String(errorCount);
+        el('metric-saves').textContent = String(saveCount);
+        el('metric-docs').textContent = docVerified ? '1 / 1' : '0 / 1';
+
+        const list = el('telemetry-log');
+        list.innerHTML = '';
+        events.forEach((ev) => {
+          const li = document.createElement('li');
+          const cls = ev.level === 'error'
+            ? 'border-light-error bg-light-error-container/30'
+            : ev.level === 'success'
+            ? 'border-success bg-success-container/40'
+            : 'border-light-outline-variant bg-light-surface-container-lowest';
+          li.className = `p-gutter-sm rounded-DEFAULT border ${cls} flex flex-col gap-0.5`;
+          li.innerHTML = `
+            <div class="flex items-center justify-between gap-gutter-xs min-w-0">
+              <span class="font-mono text-mono-md text-light-on-surface font-medium truncate min-w-0">${ev.name}</span>
+              <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums shrink-0">${ev.ts}</span>
+            </div>
+            <span class="font-body text-body-sm text-light-on-surface-variant">${ev.detail}</span>
+          `;
+          list.appendChild(li);
+        });
+      }
+
+      function triggerAutosave(reason) {
+        saveCount += 1;
+        el('autosave-time').textContent = formatTime(new Date());
+        logEvent('autosave.persisted', `Draft saved (${reason})`, 'success');
+      }
+
+      function showDocState(mode, fileName = 'northstar_cert_good_standing.pdf') {
+        el('doc1-dropzone').hidden = mode !== 'empty';
+        el('doc1-scanning').hidden = mode !== 'uploading';
+        el('doc1-verified').hidden = mode !== 'verified';
+        el('err-doc1').hidden = true;
+
+        const badge = el('doc1-status-badge');
+        if (mode === 'verified') {
+          docVerified = true;
+          el('doc1-verified-name').textContent = fileName;
+          badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container border border-success/30 font-label text-label-md shrink-0';
+          badge.textContent = 'Verified';
+        } else if (mode === 'uploading') {
+          docVerified = false;
+          el('doc1-scan-name').textContent = fileName;
+          badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-accent-container text-on-accent-container border border-accent/40 font-label text-label-md shrink-0';
+          badge.textContent = 'Scanning';
+        } else {
+          docVerified = false;
+          badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high text-light-on-surface-variant font-label text-label-md shrink-0';
+          badge.textContent = 'Required';
+        }
+      }
+
+      function simulateUpload(fileName) {
+        showDocState('uploading', fileName);
+        logEvent('document.upload_started', fileName);
+        setTimeout(() => {
+          showDocState('verified', fileName);
+          logEvent('document.checksum_verified', `${fileName} (SHA-256 clean)`, 'success');
+          triggerAutosave('document_upload');
+        }, 550);
+      }
+
+      el('doc1-file-input').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const okExt = /\.(pdf|png|jpe?g)$/i.test(file.name);
+        if (!okExt || file.size > 10 * 1024 * 1024) {
+          errorCount += 1;
+          el('err-doc1').textContent = 'Unsupported file or exceeds 10 MB. Upload a PDF, PNG, or JPG.';
+          el('err-doc1').hidden = false;
+          logEvent('document.validation_failed', file.name, 'error');
+          return;
+        }
+        simulateUpload(file.name);
+      });
+
+      el('btn-attach-sample-doc1').addEventListener('click', () => {
+        simulateUpload('northstar_cert_good_standing.pdf');
+      });
+
+      el('btn-remove-doc1').addEventListener('click', () => {
+        showDocState('empty');
+        logEvent('document.removed', 'Certificate of Incorporation cleared');
+      });
+
+      el('toggle-digital-attest').addEventListener('click', () => {
+        const btn = el('toggle-digital-attest');
+        const knob = el('toggle-digital-attest-knob');
+        const next = btn.getAttribute('aria-checked') !== 'true';
+        btn.setAttribute('aria-checked', String(next));
+        el('digital-attest-panel').hidden = !next;
+        btn.classList.toggle('bg-light-primary', next);
+        btn.classList.toggle('bg-light-surface-container-highest', !next);
+        knob.classList.toggle('translate-x-5', next);
+        knob.classList.toggle('translate-x-0', !next);
+        logEvent('disclosure.toggled', `digital_attestation=${next}`);
+        triggerAutosave('digital_attestation');
+      });
+
+      function validateAll() {
+        let errs = 0;
+        if (!docVerified) {
+          el('err-doc1').textContent = 'Upload and verify your Certificate of Incorporation before continuing.';
+          el('err-doc1').hidden = false;
+          errs += 1;
+        } else {
+          el('err-doc1').hidden = true;
+        }
+
+        if (!el('field-signatory-name').value.trim()) {
+          el('err-signatory-name').textContent = 'Enter the authorized signatory full name.';
+          el('err-signatory-name').hidden = false;
+          errs += 1;
+        } else {
+          el('err-signatory-name').hidden = true;
+        }
+
+        if (!el('field-signatory-title').value.trim()) {
+          el('err-signatory-title').textContent = 'Enter the signatory corporate title.';
+          el('err-signatory-title').hidden = false;
+          errs += 1;
+        } else {
+          el('err-signatory-title').hidden = true;
+        }
+
+        if (errs > 0) {
+          errorCount += errs;
+          el('error-summary-banner').hidden = false;
+          el('error-summary-banner').focus();
+          logEvent('step.validation_failed', `Document step blocked (${errs} errors)`, 'error');
+          return false;
+        }
+        el('error-summary-banner').hidden = true;
+        logEvent('step.completed', 'Document verification passed', 'success');
+        return true;
+      }
+
+      el('btn-continue').addEventListener('click', validateAll);
+
+      // Inspector Mode bar
+      document.querySelectorAll('.sim-state-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.getAttribute('data-sim-state');
+          document.querySelectorAll('.sim-state-btn').forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'sim-state-btn px-gutter-sm py-gutter-xs rounded-DEFAULT border-[1.5px] border-light-primary bg-light-primary text-light-on-primary font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary'
+              : 'sim-state-btn px-gutter-sm py-gutter-xs rounded-DEFAULT border-[1.5px] border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary';
+          });
+          el('error-summary-banner').hidden = true;
+          if (mode === 'empty' || mode === 'live') {
+            showDocState('empty');
+          } else if (mode === 'uploading') {
+            showDocState('uploading');
+          } else if (mode === 'verified') {
+            showDocState('verified');
+            el('field-signatory-name').value = 'Elena Lin';
+            el('field-signatory-title').value = 'VP of Security & Compliance';
+          } else if (mode === 'error') {
+            showDocState('empty');
+            validateAll();
+          }
+          logEvent('inspector.state_switched', `Previewing ${mode} state`);
+        });
+      });
+
+      function toggleInspector() {
+        const drawer = el('telemetry-drawer');
+        const hidden = !drawer.hidden;
+        drawer.hidden = hidden;
+        el('toggle-inspector-label').textContent = hidden ? 'Show Telemetry' : 'Hide Telemetry';
+        el('toggle-inspector-desktop').setAttribute('aria-expanded', String(!hidden));
+        el('toggle-inspector-mobile').setAttribute('aria-expanded', String(!hidden));
+      }
+      el('toggle-inspector-desktop').addEventListener('click', toggleInspector);
+      el('toggle-inspector-mobile').addEventListener('click', toggleInspector);
+
+      logEvent('onboarding.step_viewed', 'Entered Step 3: Document Verification');
+    })();
+  </script>
+
+
+</body></html>
